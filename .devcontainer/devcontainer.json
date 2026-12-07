@@ -1,0 +1,27 @@
+{
+  "name": "Hermes Linux GUI & Web",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+  "containerEnv": {
+    "DISPLAY": ":1"
+  },
+  "forwardPorts": [6080, 9119],
+  "portsAttributes": {
+    "6080": {
+      "label": "Linux GUI",
+      "onAutoForward": "openBrowser"
+    },
+    "9119": {
+      "label": "Hermes Web App",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "mkdir -p ~/Desktop ~/Documents",
+  "remoteUser": "vscode"
+}
